@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>ألعاب رحيم جيمز</title>
+<meta name="claude:search" content="قائمة ألعاب PS4 في محل رحيم جيمز. يبحث الزبون عن لعبة أو يتصفح الألعاب المشهورة والقائمة مرتبة من A إلى Z. صفحة داكنة تُفتح بمسح رمز QR.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&family=Rajdhani:wght@600;700&display=swap">
+<style>
+/* layout: logo header, sticky search, popular grid, A-Z list */
+:root{--bg:#101312;--panel:#1a201e;--line:#2b3431;--fg:#eef3f0;--mute:#9aa8a2;--green:#63d471;--teal:#45c4c0;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:Cairo,system-ui,sans-serif;direction:rtl}
+main{max-width:620px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+header{text-align:center}
+header img{width:132px;height:132px;border-radius:50%;border:2px solid var(--green)}
+h1{font-size:1.5rem;margin:10px 0 0;font-weight:900}
+header p{margin:0;color:var(--mute)}
+.demo{margin:12px 0 0;border:1px dashed var(--teal);border-radius:8px;padding:6px 10px;color:var(--teal);font-weight:700}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.search{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding-block:14px 10px;z-index:5}
+input{box-sizing:border-box;width:100%;font:700 16px Cairo,sans-serif;background:var(--panel);color:var(--fg);border:2px solid var(--line);border-radius:12px;padding:12px 14px}
+input:focus{outline:none;border-color:var(--green)}
+h2{font-size:1.05rem;margin:18px 0 10px;display:flex;justify-content:space-between;align-items:baseline}
+h2 small{color:var(--mute);font-weight:500}
+ul{list-style:none;margin:0;padding:0}
+.name{font-family:Rajdhani,Cairo,sans-serif;font-weight:700;font-size:1.1rem;direction:ltr;text-align:left;line-height:1.25}
+#pop,#all{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.g{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}
+.g img{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;background:#000}
+.g .name{text-align:center;padding:8px 6px;font-size:1rem;overflow-wrap:anywhere}
+#pop .g{border-color:var(--green)}
+.letter{grid-column:1/-1;direction:ltr;text-align:left;font:700 1.3rem Rajdhani,sans-serif;color:var(--green);border-bottom:1px solid var(--line);margin-top:14px}
+#empty{text-align:center;color:var(--mute);padding:30px 0}
+</style>
+</head>
+<body>
+<main>
+<header>
+<img src="img/logo.jpg" alt="شعار رحيم جيمز">
+<h1>ألعاب PS4 المتوفرة</h1>
+<p>ابحث عن لعبتك أو تصفّح القائمة</p>
+</header>
+<div class="search"><input id="q" type="search" placeholder="اكتب اسم اللعبة… مثال: F أو فيفا" aria-label="ابحث عن لعبة" autocomplete="off"></div>
+<section id="popSec"><h2>الألعاب المشهورة</h2><ul id="pop"></ul></section>
+<section><h2><span id="title">كل الألعاب (A - Z)</span><small id="count"></small></h2><ul id="all"></ul><div id="empty" hidden>ما لقينا هذه اللعبة. اسأل البائع.</div></section>
+</main>
+<script>
+// [اسم اللعبة, مشهورة 1/0, كلمات بحث بالعربي]
+const GAMES=[["A Way Out", 0, "اواي اوت", "img/A_Way_Out.jpg"], ["Assassin's Creed Mirage", 0, "اساسن كريد", "img/Assassins_Creed_Mirage.jpg"], ["Assassin's Creed Origins", 0, "اساسن كريد", "img/Assassins_Creed_Origins.jpg"], ["Assassin's Creed Valhalla", 0, "اساسن كريد", "img/Assassins_Creed_Valhalla.jpg"], ["Battlefield 1", 0, "باتلفيلد", "img/Battlefield_1.jpg"], ["Bloodborne", 0, "بلودبورن", "img/Bloodborne.jpg"], ["Blur", 0, "بلور", "img/Blur.jpg"], ["Call of Duty Black Ops", 0, "كول اوف ديوتي", "img/Call_of_Duty_Black_Ops.jpg"], ["Call of Duty Black Ops II", 0, "كول اوف ديوتي", "img/Call_of_Duty_Black_Ops_II.jpg"], ["Call of Duty Black Ops III", 0, "كول اوف ديوتي", "img/Call_of_Duty_Black_Ops_III.jpg"], ["Call of Duty Modern Warfare Remastered", 0, "كول اوف ديوتي", "img/Call_of_Duty_Modern_Warfare_Remastered.jpg"], ["Call of Duty WWII", 0, "كول اوف ديوتي", "img/Call_of_Duty_WWII.jpg"], ["Crash Team Racing Nitro Fueled", 0, "كراش", "img/Crash_Team_Racing_Nitro_Fueled.jpg"], ["Cyberpunk 2077", 0, "سايبربانك", "img/Cyberpunk_2077.jpg"], ["Dark Souls III", 0, "دارك سولز", "img/Dark_Souls_III.jpg"], ["Days Gone", 0, "دايز قون", "img/Days_Gone.jpg"], ["Detroit Become Human", 0, "ديترويت", "img/Detroit_Become_Human.jpg"], ["Dragon Ball Xenoverse 2", 0, "دراغون بول", "img/Dragon_Ball_Xenoverse_2.jpg"], ["EA Sports FC 27", 1, "فيفا", "img/EA_Sports_FC_27.jpg"], ["Elden Ring", 1, "الدن رينغ", "img/Elden_Ring.jpg"], ["Far Cry 6", 0, "فار كراي", "img/Far_Cry_6.jpg"], ["Ghost of Tsushima", 0, "قوست", "img/Ghost_of_Tsushima.jpg"], ["God of War", 0, "قود اوف وور", "img/God_of_War_1_PS2.jpg"], ["God of War 2018", 0, "قود اوف وور", "img/God_of_War_2018.jpg"], ["God of War II", 0, "قود اوف وور", "img/God_of_War_2_PS2.jpg"], ["God of War Ragnarok", 1, "قود اوف وور", "img/God_of_War_Ragnarok.jpg"], ["Gran Turismo 7", 0, "قران توريزمو", "img/Gran_Turismo_7.jpg"], ["Grand Theft Auto V", 1, "قراند جاتا حرامي السيارات", "img/Grand_Theft_Auto_V.jpg"], ["Hitman 2", 0, "هيتمان", "img/Hitman_2.jpg"], ["Horizon Forbidden West", 0, "هورايزن", "img/Horizon_Forbidden_West.jpg"], ["Inside", 0, "انسايد", "img/Inside.jpg"], ["It Takes Two", 1, "ات تيكس تو", "img/It_Takes_Two.jpg"], ["LEGO Batman 3 Beyond Gotham", 0, "ليغو ليقو", "img/LEGO_Batman_3_Beyond_Gotham.jpg"], ["LEGO DC Super-Villains", 0, "ليغو ليقو", "img/LEGO_DC_Super-Villains.jpg"], ["LEGO Harry Potter Years 1-4", 0, "ليغو ليقو", "img/LEGO_Harry_Potter_Years_1-4.jpg"], ["LEGO Jurassic World", 0, "ليغو ليقو", "img/LEGO_Jurassic_World.jpg"], ["LEGO Marvel Super Heroes", 0, "ليغو ليقو", "img/LEGO_Marvel_Super_Heroes.jpg"], ["Mafia III", 0, "مافيا", "img/Mafia_III.jpg"], ["Minecraft", 1, "ماين كرافت", "img/Minecraft.jpg"], ["Mortal Kombat 11", 0, "مورتال كومبات", "img/Mortal_Kombat_11.jpg"], ["Naruto Shippuden Ultimate Ninja Storm 4", 0, "ناروتو", "img/Naruto_Shippuden_Ultimate_Ninja_Storm_4.jpg"], ["Need for Speed Heat", 0, "نيد فور سبيد", "img/Need_for_Speed_Heat.jpg"], ["Need for Speed Payback", 0, "نيد فور سبيد", "img/Need_for_Speed_Payback.jpg"], ["Red Dead Redemption 2", 1, "ريد ديد", "img/Red_Dead_Redemption_2.jpg"], ["Resident Evil 4", 0, "ريزدنت ايفل", "img/Resident_Evil_4.jpg"], ["Resident Evil 7 Biohazard", 0, "ريزدنت ايفل", "img/Resident_Evil_7_Biohazard.jpg"], ["Resident Evil Village", 0, "ريزدنت ايفل", "img/Resident_Evil_Village.jpg"], ["Rise of the Tomb Raider", 0, "تومب رايدر", "img/Rise_of_the_Tomb_Raider.jpg"], ["Rumble Racing", 0, "رامبل", "img/Rumble_Racing.jpg"], ["Sonic Racing CrossWorlds", 0, "سونيك", "img/Sonic_Racing_CrossWorlds.jpg"], ["Spider-Man Miles Morales", 1, "سبايدر مان", "img/Spider-Man_Miles_Morales.jpg"], ["Street Fighter V", 0, "ستريت فايتر", "img/Street_Fighter_V.jpg"], ["Super Mario 64", 0, "ماريو", "img/Super_Mario_64.jpg"], ["Tekken 7", 0, "تيكن", "img/Tekken_7.jpg"], ["The Crew 2", 0, "ذا كرو", "img/The_Crew_2.jpg"], ["The Last of Us Part II", 1, "ذا لاست اوف اس", "img/The_Last_of_Us_Part_II.jpg"], ["The Last of Us Remastered", 0, "ذا لاست اوف اس", "img/The_Last_of_Us_Remastered.jpg"], ["The Witcher 3 Wild Hunt", 0, "ويتشر", "img/The_Witcher_3_Wild_Hunt.jpg"], ["Tomb Raider I-III Remastered", 0, "تومب رايدر", "img/Tomb_Raider_I-III_Remastered.jpg"], ["Uncharted 4 A Thief's End", 0, "انشارتد", "img/Uncharted_4_A_Thiefs_End.jpg"], ["WWE 2K25", 0, "مصارعة", "img/WWE_2K25.jpg"], ["Watch Dogs 2", 0, "واتش دوغز", "img/Watch_Dogs_2.jpg"], ["eFootball PES 2027", 1, "بيس كورة", "img/eFootball_PES_2027.jpg"]];
+const norm=s=>s.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/[^a-z0-9\u0621-\u064a]+/g,' ').trim();
+const key=n=>n.replace(/^The /,'');
+GAMES.sort((a,b)=>key(a[0]).localeCompare(key(b[0]),'en',{numeric:true}));
+function match(g,q){
+  const t=norm(g[0]+' '+g[2]);
+  if(q.length===1) return t.split(' ').some(w=>w.startsWith(q));
+  return t.includes(q)||t.replace(/ /g,'').includes(q.replace(/ /g,''));
+}
+function li(g){const e=document.createElement('li');e.className='g';const i=document.createElement('img');i.src=g[3];i.alt=g[0];i.loading='lazy';const d=document.createElement('div');d.className='name';d.textContent=g[0];e.append(i,d);return e}
+const $=id=>document.getElementById(id);
+GAMES.filter(g=>g[1]).forEach(g=>$('pop').append(li(g)));
+function render(){
+  const q=norm($('q').value),list=GAMES.filter(g=>!q||match(g,q));
+  $('popSec').hidden=!!q;
+  $('title').textContent=q?'نتائج البحث':'كل الألعاب (A - Z)';
+  $('count').textContent='العدد: '+list.length;
+  $('all').textContent='';let last='';
+  list.forEach(g=>{const l=key(g[0])[0].toUpperCase();
+    if(!q&&l!==last){last=l;const h=document.createElement('li');h.className='letter';h.textContent=l;$('all').append(h)}
+    $('all').append(li(g))});
+  $('empty').hidden=list.length>0;
+}
+$('q').addEventListener('input',render);render();
+</script>
+
+</body>
+</html>
